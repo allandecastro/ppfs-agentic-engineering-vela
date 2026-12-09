@@ -37,4 +37,4 @@ Exceptions / assumptions:
   - The user's roles and team memberships are read as SYSTEM (ADR 0001); the user only gets the refusal, never role data
 
 Implementation: AccountPlugin.OnCreditLimitGranting · Create · PreOperation · Sync; AccountPlugin.OnCreditLimitRaising · Update · PreOperation · Sync
-Tests: AccountPluginTests, UserRoleCheckTests
+Tests: AccountPluginTests (CreditLimitWriterPlugin drives C13-C14)
