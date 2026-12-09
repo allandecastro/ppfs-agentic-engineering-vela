@@ -26,7 +26,7 @@ acceptance_cases:
   - "ACC-001/C9 Given an account at 60,000 and a user without Sales Manager, When they raise it to 70,000, Then it is refused with CreditLimitRequiresSalesManager"
   - "ACC-001/C10 Given an account at 80,000 and a user without Sales Manager, When they clear the credit limit, Then it is saved"
   - "ACC-001/C11 Given a user without Sales Manager whose UI language is French, When they create an account with a credit limit of 60,000, Then it is refused with the French text of CreditLimitRequiresSalesManager"
-  - "ACC-001/C12 Given a user without Sales Manager and an account in EUR, When they create it with a credit limit of 55,000 (49,500 in the USD base currency), Then it is refused: the amount as entered is compared, whatever the currency"
+  - "ACC-001/C12 Given a user without Sales Manager and an account in EUR (1 USD = 0.9 EUR), When they create it with a credit limit of 48,000 (53,333 in the USD base currency), Then it is created: the amount as entered is compared, whatever the currency"
   - "ACC-001/C13 Given a caller without Sales Manager whose operation runs on behalf of a Sales Manager (impersonation), When the operation sets a credit limit of 60,000, Then it is saved: the user checked is the one the operation runs as"
   - "ACC-001/C14 Given code that writes as SYSTEM, When it sets a credit limit of 60,000, Then it is refused: SYSTEM holds no role"
   - "ACC-001/C15 Given a Sales Manager whose roles grant no Read privilege on security roles or teams, When they create an account with a credit limit of 60,000, Then it is created: the roles are read as SYSTEM"
@@ -41,6 +41,7 @@ decisions:
   - {by: human, what: "The refusal message is in English and French, in an in-code dictionary (src/zava.Shared/Messages.cs); texts approved (rule ACC-001 Messages)"}
   - {by: human, what: "The threshold is a constant (50,000), not an environment variable"}
   - {by: human, what: "The user checked is the one the operation runs as (ctx.UserId): an impersonated user is checked, a SYSTEM write is refused"}
+  - {by: human, what: "ACC-001/C12 corrected before any test: 48,000 EUR (53,333 USD base) is created - the first example (55,000 EUR) did not separate entered from base amount"}
   - {by: agent, what: "A plugin, not a security role: privileges cannot express a condition on a column value (> 50,000)"}
 assumptions:
   - "The Sales Manager system role keeps the same roletemplateid in every environment; each business-unit copy carries it."
