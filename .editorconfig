@@ -1,0 +1,7 @@
+# Code style for this solution. Namespaces follow the folders (zava.Plugins.Account.Plugins), so a `using` placed
+# above the namespace lets the `Account` namespace segment hide the `Account` model type (error CS0118). Keep the
+# usings inside a block namespace: the IDE adds them there, and the build warns (IDE0065) on one placed outside.
+[*.cs]
+csharp_using_directive_placement = inside_namespace:warning
+csharp_style_namespace_declarations = block_scoped:suggestion
+dotnet_diagnostic.IDE0065.severity = warning

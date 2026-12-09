@@ -1,0 +1,18 @@
+{
+  "comment": "Written by \u0060vela init\u0060: the files it generated and their content hash. \u0060vela init --force\u0060 only overwrites or removes a listed file whose content still matches; commit this file.",
+  "tool": "0.36.2",
+  "files": {
+    ".editorconfig": "eaa8233cc33cebc87294caec2848d84b091781e83880dd8b85f18ead1fa9887b",
+    ".gitignore": "b68150f68a07fc105c4df12bd1bef69dda75f7a4e8a0d0d2453334819069211f",
+    "AGENTS.md": "4966d1aebae72287f0b52f037b2c105870d9b95b91d94f638b038eb2bc5b7938",
+    "Directory.Build.props": "55e0d51bed158e8d00343c2483955ce0c7978188bfdffaf89ec72005fbf7cc23",
+    "Directory.Packages.props": "af799a176bf7be0de5e660924f4bde3444170788e9633399a1f65f0b72c9602f",
+    "PROJECT.md": "3ccf261c5039c2716b4f5eb8e8059bd3522e0b28e0e1a0a89aed92bc797273bb",
+    "README.md": "41a5e1f72dd1683403edc2d39ca86b83a9b7a8f4b7a600eda506f57b05bd770d",
+    "ZavaSales.sln": "20633e8129c496b6c489839c7c013494e1baa380ec9ed8a7597a051877681e80",
+    "src/zava.Plugins/ProjectServices.cs": "6b2166aae2a99c3a329df9d4fe1045f7216121bd23ab62bc5469ccb2a3a1e75c",
+    "src/zava.Plugins/zava.Plugins.csproj": "6b383a057ac20eed11adf0b1116f47a0e1171695d786cd2a500917b2df8fbc82",
+    "src/zava.Shared/zava.Shared.csproj": "d6971821f626b4d2246668739c4929bb2283e9baffcdb1560c26b12b18471ff5",
+    "tests/zava.Plugins.Tests/zava.Plugins.Tests.csproj": "95227d0f0ba13f0577879d0952dd41f1fcaacd7e1125b1b6ec24c35ac3070062"
+  }
+}

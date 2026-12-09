@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zava.Shared", "src\zava.Shared\zava.Shared.csproj", "{8C192507-C327-A486-E26E-9AE606E11306}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zava.Plugins", "src\zava.Plugins\zava.Plugins.csproj", "{075102E4-04F7-AC53-BC7F-BC30862CC174}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zava.Plugins.Tests", "tests\zava.Plugins.Tests\zava.Plugins.Tests.csproj", "{378B4946-E364-968A-FD48-6C6B8B004214}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C192507-C327-A486-E26E-9AE606E11306}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C192507-C327-A486-E26E-9AE606E11306}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C192507-C327-A486-E26E-9AE606E11306}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C192507-C327-A486-E26E-9AE606E11306}.Release|Any CPU.Build.0 = Release|Any CPU
+		{075102E4-04F7-AC53-BC7F-BC30862CC174}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{075102E4-04F7-AC53-BC7F-BC30862CC174}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{075102E4-04F7-AC53-BC7F-BC30862CC174}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{075102E4-04F7-AC53-BC7F-BC30862CC174}.Release|Any CPU.Build.0 = Release|Any CPU
+		{378B4946-E364-968A-FD48-6C6B8B004214}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{378B4946-E364-968A-FD48-6C6B8B004214}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{378B4946-E364-968A-FD48-6C6B8B004214}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{378B4946-E364-968A-FD48-6C6B8B004214}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <!-- Report the code-style rules of .editorconfig in the build too (IDE0065: usings inside the namespace). -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Early-bound models and plugin code follow the classic non-nullable Dataverse conventions. -->
+    <Nullable>disable</Nullable>
+    <!-- These projects pin package versions inline. Disable central package management explicitly so the solution
+         builds even if it is created inside a repository that has its own Directory.Packages.props. -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

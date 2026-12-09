@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- .NET Framework 4.8 is the version Microsoft supports and recommends for plug-ins (4.8.1 is not supported). -->
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>zava.Plugins</RootNamespace>
+    <AssemblyName>zava.Plugins</AssemblyName>
+    <PackageId>zava_zava.Plugins</PackageId>
+    <!-- The package version stays fixed: Dataverse keeps the version a plugin package was created with and cannot
+         change it afterwards, and a fixed version keeps the package path in artifacts/ stable for vela plan/apply. -->
+    <Version>1.0.0</Version>
+    <!-- The assembly version auto-increments on every build (the 1.0.* wildcard needs a non-deterministic build).
+         For a plugin package it is informational: Dataverse does not use the package or assembly version to decide
+         how to upgrade the package. -->
+    <Deterministic>false</Deterministic>
+    <AssemblyVersion>1.0.*</AssemblyVersion>
+    <!-- The 1.0.* wildcard makes the compiler emit CS7035 ("version string not in the recommended
+         major.minor.build.revision format"), a note about the wildcard form, not a real problem: silence it. -->
+    <NoWarn>$(NoWarn);CS7035</NoWarn>
+    <!-- Emit the XML documentation file and check the comments: a public type or member without a <summary> is a
+         CS1591 warning (kept a warning, not an error). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The Power Platform plugin SDK bundles the assembly plus its dependent assemblies into a plugin-package
+         .nupkg. That bundling runs on BUILD (it packs the publish output), so `dotnet build -c Release` produces
+         the deployable package, NOT `dotnet pack` (run cold it skips the publish and emits an assembly-less
+         package that vela plan rejects with "No assemblies found"). PackageOutputPath drops the package into the
+         solution's artifacts folder so vela plan can read it from there. -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageOutputPath>$(MSBuildProjectDirectory)\..\..\artifacts</PackageOutputPath>
+    <IsWorkflowActivity>false</IsWorkflowActivity>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.59" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.PowerApps.MSBuild.Plugin" Version="1.41.1" PrivateAssets="all" />
+    <PackageReference Include="Vela.Plugins" Version="0.48.0" />
+    <!-- HttpClient on .NET Framework binds against this GAC facade; without it, outbound HTTP (e.g. a managed-identity
+         call) fails to compile/load. Harmless when unused. -->
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\zava.Shared\zava.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- `vela models` (messages and Custom APIs) writes each message's On<Message>() step extension to
+       Messages/*.Steps.cs beside its contract. They extend the Vela.Plugins step builder, which the Shared project
+       does not reference, so the plugin project compiles them. -->
+  <ItemGroup>
+    <Compile Include="..\zava.Shared\Models\Generated\Messages\*.Steps.cs" Link="Models\Generated\Messages\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Register this assembly's early-bound entity types with the SDK serializer. Without it, passing an
+       early-bound entity (e.g. new Account { ... }) to ctx.Service.Create/Update inside a plugin fails at
+       runtime with a SerializationException ("The deserializer has no knowledge of any type that maps to the
+       name '<namespace>:Account'"), because the sandbox cannot resolve the generated subclass. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="Microsoft.Xrm.Sdk.Client.ProxyTypesAssemblyAttribute" />
+  </ItemGroup>
+
+  <!-- The package version is pinned to 1.0.0 (so `vela plan/apply` can reference a stable artifacts path) while
+       the assembly version auto-increments (1.0.*). Because the .nupkg filename never changes, Pack's incremental
+       check can keep a STALE package after a code-only change and deploy an old assembly. Delete the package
+       before each build so GeneratePackageOnBuild always repacks it from the freshly built assembly. -->
+  <Target Name="RefreshPluginPackage" BeforeTargets="Build">
+    <PropertyGroup>
+      <_PluginPackagePath>$([MSBuild]::EnsureTrailingSlash('$(PackageOutputPath)'))$(PackageId).$(Version).nupkg</_PluginPackagePath>
+    </PropertyGroup>
+    <Delete Files="$(_PluginPackagePath)" Condition="Exists('$(_PluginPackagePath)')" />
+  </Target>
+
+</Project>
