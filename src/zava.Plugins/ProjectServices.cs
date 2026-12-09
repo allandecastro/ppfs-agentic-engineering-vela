@@ -4,6 +4,9 @@ namespace zava.Plugins
 {
     using Vela.Context;
     using Vela.DI;
+    using Vela.Localization;
+    using zava.Plugins.Services;
+    using zava.Shared;
 
     /// <summary>
     /// The services shared by the whole assembly. The services and message sources registered here apply to every
@@ -15,12 +18,10 @@ namespace zava.Plugins
         /// <inheritdoc />
         public void Register(SimpleServiceResolver services, ILocalPluginContext context)
         {
-            // The project's message texts, once the Shared project holds them (see the localization guide), with
-            // `using Vela.Localization;` and the Shared namespace that declares ProjectMessages:
-            // context.GetRequiredService<IMessageService>().AddSource(ProjectMessages.Source);
+            context.GetRequiredService<IMessageService>().AddSource(ProjectMessages.Source);
 
-            // A service every plugin of the assembly resolves with ctx.GetRequiredService<IMyService>():
-            // services.AddScoped<IMyService>(_ => new MyService(context.Service));
+            // Role membership is read as SYSTEM (ADR 0001): a user may not be allowed to read roles or teams.
+            services.AddScoped<IUserRoleCheck>(_ => new UserRoleCheck(context.SystemService));
         }
     }
 }
