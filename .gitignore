@@ -8,3 +8,6 @@ artifacts/
 
 ## Signing - never commit a code-signing certificate
 *.pfx
+
+## Vela run material (untracked)
+/.vela-runs/
