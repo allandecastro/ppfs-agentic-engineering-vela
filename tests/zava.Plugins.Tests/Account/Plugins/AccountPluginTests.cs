@@ -32,6 +32,7 @@ namespace zava.Plugins.Tests.Account.Plugins
         private static readonly Guid ManagerWithoutRoleRead = new Guid("20000000-0000-0000-0000-000000000005");
         private static readonly Guid ManagersTeam = new Guid("30000000-0000-0000-0000-000000000001");
         private static readonly Guid SellersTeamWithManagerRole = new Guid("30000000-0000-0000-0000-000000000002");
+        private static readonly Guid SellersTeam = new Guid("30000000-0000-0000-0000-000000000003");
         private static readonly Guid RestrictedSalesManagerRoleId = new Guid("40000000-0000-0000-0000-000000000001");
         private const string RestrictedSalesManagerName = "Sales Manager without Read on role and team";
 
@@ -196,7 +197,7 @@ namespace zava.Plugins.Tests.Account.Plugins
 
             Account saved = pipeline.GetAll(Account.EntityLogicalNameValue).Single(e => e.Id == id).ToEntity<Account>();
             Assert.Equal(48000m, saved.CreditLimit.Value);
-            Assert.True(saved.GetAttributeValue<Money>("creditlimit_base").Value > 50000m);
+            Assert.True(saved.CreditLimit_Base.Value > 50000m);
             Assert.True(Assert.Single(pipeline.ExecutionLog, e => e.PluginTypeName == typeof(AccountPlugin).FullName).HandlerInvoked);
         }
 
@@ -237,7 +238,8 @@ namespace zava.Plugins.Tests.Account.Plugins
         }
 
         // Every pipeline declares the same principals, so each query of the role check also meets rows it must not match:
-        // another user's Sales Manager role, and a team holding Sales Manager that the seller is not a member of.
+        // another user's Sales Manager role, a team holding Sales Manager that the seller is not a member of, and a team
+        // the seller is a member of that holds another role (Salesperson).
         private static PluginPipeline Pipeline(Guid currentUser, Guid? businessUnit = null)
         {
             (string Entity, string Level, string Privilege)[] withoutRoleAndTeamRead = Roles.SalesManager
@@ -255,12 +257,14 @@ namespace zava.Plugins.Tests.Account.Plugins
                     .Role(RestrictedSalesManagerName, RestrictedSalesManagerRoleId, Roles.SalesManagerTemplateId, withoutRoleAndTeamRead)
                     .Team(ManagersTeam, RootBu, Roles.SalesManagerName)
                     .Team(SellersTeamWithManagerRole, RootBu, Roles.SalesManagerName)
+                    .Team(SellersTeam, RootBu, Roles.SalespersonName)
                     .User(Manager, RootBu, Roles.SalesManagerName)
                     .User(Seller, RootBu, Roles.SalespersonName)
                     .User(TeamManager, RootBu, Roles.SalespersonName)
                     .User(ChildBuManager, ChildBu, Roles.SalesManagerName)
                     .User(ManagerWithoutRoleRead, RootBu, RestrictedSalesManagerName)
-                    .Member(TeamManager, SellersTeamWithManagerRole))
+                    .Member(TeamManager, SellersTeamWithManagerRole)
+                    .Member(Seller, SellersTeam))
                 .Register<AccountPlugin>();
         }
 
@@ -273,8 +277,8 @@ namespace zava.Plugins.Tests.Account.Plugins
                 Id = id,
                 Name = "Zava",
                 CreditLimit = new Money(creditLimit),
-                ["ownerid"] = new EntityReference("systemuser", Seller),
-                ["owningbusinessunit"] = new EntityReference("businessunit", RootBu),
+                OwnerId = new EntityReference("systemuser", Seller),
+                OwningBusinessUnit = new EntityReference("businessunit", RootBu),
             };
 
         private static decimal? SavedCreditLimit(PluginPipeline pipeline, Guid id) =>
