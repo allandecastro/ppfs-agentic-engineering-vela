@@ -42,6 +42,8 @@ decisions:
   - {by: human, what: "The threshold is a constant (50,000), not an environment variable"}
   - {by: human, what: "The user checked is the one the operation runs as (ctx.UserId): an impersonated user is checked, a SYSTEM write is refused"}
   - {by: human, what: "ACC-001/C12 corrected before any test: 48,000 EUR (53,333 USD base) is created - the first example (55,000 EUR) did not separate entered from base amount"}
+  - {by: human, what: "Review round 1: the reordered history is accepted - commit 215d1fd (C12 fix) was moved before the scaffold commit 64d65d4, as no test or logic existed when C12 changed; final tree identical"}
+  - {by: agent, what: "The generated Fires_On_* tests were replaced by the case tests: C3 (Create, PreOperation) and C8 (Update, PreOperation) assert the step fired and its message and stage"}
   - {by: agent, what: "A plugin, not a security role: privileges cannot express a condition on a column value (> 50,000)"}
 assumptions:
   - "The Sales Manager system role keeps the same roletemplateid in every environment; each business-unit copy carries it."
