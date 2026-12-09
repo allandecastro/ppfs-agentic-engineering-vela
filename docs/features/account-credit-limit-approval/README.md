@@ -76,11 +76,13 @@ skills: [vela-plan-review, vela-grill, vela-scaffold, vela-models, vela-plugin-t
 - `src/zava.Plugins/Account/Plugins/AccountPlugin.cs` (two steps).
 - Service `UserRoleCheck` (shared, `src/zava.Plugins/Services/`): "does this user hold this system role, directly
   or through a team, in any business unit". Trigger: data access plus a decision (queries role membership tables)
-  and a shared business definition other rules can reuse. Built on `ILocalPluginContext`, reads with
-  `ctx.SystemService` (ADR 0001); registered once in `ProjectServices`.
+  and a shared business definition other rules can reuse. Takes the SYSTEM `IOrganizationService`
+  (`context.SystemService`, ADR 0001), registered once in `ProjectServices`; its summary says it reads as SYSTEM.
 - Messages: `src/zava.Shared/Messages.cs` (`ProjectMessages`, key `CreditLimitRequiresSalesManager`, 1033 + 1036),
   source registered in `ProjectServices`.
-- Models: `vela models --entities role,team --intersect --roles "Sales Manager"` (Account already generated).
+- Models: `vela models --entities role,systemuserroles,teamroles,teammembership --roles "Sales Manager,Salesperson"`
+  (Account already generated; `--intersect` would have added 14 unrelated tables; Salesperson is the tests' real
+  non-manager role).
 - Target solution and publisher: from `PROJECT.md` (confirmed read-only with `vela solution show`).
 
 ### O - Operations
